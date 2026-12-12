@@ -1,0 +1,63 @@
+name: Build plugin
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out the repository and the CommonLib submodule
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up the MSVC compiler environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Cache vcpkg build results
+        uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}\.vcpkg-cache
+          key: vcpkg-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json') }}
+          restore-keys: |
+            vcpkg-${{ runner.os }}-
+
+      - name: Show the pinned CommonLib version
+        shell: pwsh
+        run: |
+          git -C lib/commonlibsse-ng describe --tags --always
+          git submodule status
+
+      - name: Configure
+        shell: pwsh
+        env:
+          VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}\.vcpkg-cache
+        run: |
+          New-Item -ItemType Directory -Force -Path $env:VCPKG_DEFAULT_BINARY_CACHE | Out-Null
+          cmake -S . -B build -G Ninja `
+            -DCMAKE_BUILD_TYPE=Release `
+            -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" `
+            -DVCPKG_TARGET_TRIPLET=x64-windows-static-md `
+            -DVCPKG_HOST_TRIPLET=x64-windows-static-md `
+            -DBUILD_TESTS=OFF
+
+      - name: Build
+        shell: pwsh
+        run: cmake --build build
+
+      - name: Collect the Data folder
+        shell: pwsh
+        run: cmake --install build --prefix dist/Data
+
+      - name: Upload the built plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: Spellwright-stage1
+          path: dist/Data
+          if-no-files-found: error

@@ -1,0 +1,25 @@
+Third-party software used by Spellwright
+================================================
+
+This plugin is licensed under the GNU General Public License, version 3 or
+(at your option) any later version. See LICENSE.
+
+It statically links the following libraries. Confirm each license against the
+library's own repository before every public release.
+
+CommonLibSSE-NG (alandtse fork), v16.13.0
+  https://github.com/alandtse/CommonLibSSE-NG
+  License: GPL-3.0-or-later, with the Modding Exception in
+  LICENSE-EXCEPTIONS-CommonLibSSE-NG.md. The exception covers linking with the
+  game's own code. It does not exempt this plugin's source code from the GPL.
+
+Libraries installed through vcpkg (see vcpkg.json):
+  spdlog, fmt, DirectXTK, DirectXMath, rapidcsv, simpleini, nlohmann-json,
+  toml11, xbyak
+  These are permissively licensed (MIT or BSD style). Only those the plugin
+  actually links end up in the DLL.
+
+Added in a later stage:
+  Dear ImGui (MIT), used for the journal overlay.
+
+Game files and other mods are not included in this project.
