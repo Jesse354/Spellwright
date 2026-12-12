@@ -185,7 +185,7 @@ namespace Spellwright
 		const float engineSum = slot->CalculateMagickaCost(nullptr);
 		const float multiplier = static_cast<float>(1u << (count - 1));
 		const float curved = engineSum / static_cast<float>(count) * multiplier;
-		slot->data.costOverride = std::max<std::int32_t>(1, static_cast<std::int32_t>(std::lround(curved)));
+		slot->data.costOverride = (std::max<std::int32_t>)(1, static_cast<std::int32_t>(std::lround(curved)));
 		slot->data.flags.set(RE::SpellItem::SpellFlag::kCostOverride);
 
 		logger::info("Slot {} built: '{}', {} effect(s), casting type {}, delivery {}.",
@@ -241,9 +241,9 @@ namespace Spellwright
 				if (known.strongestSpell.empty() || effect->effectItem.magnitude > known.magnitude) {
 					known.strongestSpell = spell->GetName();
 				}
-				known.magnitude = std::max(known.magnitude, effect->effectItem.magnitude);
-				known.duration = std::max(known.duration, effect->effectItem.duration);
-				known.area = std::max(known.area, effect->effectItem.area);
+				known.magnitude = (std::max)(known.magnitude, effect->effectItem.magnitude);
+				known.duration = (std::max)(known.duration, effect->effectItem.duration);
+				known.area = (std::max)(known.area, effect->effectItem.area);
 			}
 		}
 		return found;
