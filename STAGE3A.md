@@ -2,6 +2,10 @@
 
 Stage 3a replaces the stage 2 test. The crafting engine now works with effects instead of source spells, as in the updated design: a target, a focus, and up to three effects with their own magnitude, duration and area. Four hard-coded test spells prove it. This build includes everything from stage 2, so you can skip the stage 2 test and test this one instead.
 
+## Update (build 2)
+
+Fixes after your first test: spells were priced at 0 (the rebuilt effects had no price), the hostile count was wrong, and Test 3 picked Ancano's weak Sparks. The four test spells are now rebuilt on every load, so just load your save; no new game is needed. They are removed and re-added each time, which is normal at this stage.
+
 ## Build
 
 1. Unzip over your project folder. The file list is the same as stage 2, so if your `CMakeLists.txt` already lists `src/main.cpp`, `src/Persistence.cpp` and `src/Slots.cpp`, there is nothing to edit. If it does not, add the last two (see `STAGE2.md`).

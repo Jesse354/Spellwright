@@ -46,7 +46,19 @@ namespace
 		}
 	}
 
-	// A vanilla spell by its in-game name. Tries each name in turn.
+	// The first visible effect of a spell.
+	const RE::Effect* FirstEffect(const RE::SpellItem* a_spell)
+	{
+		for (const auto* effect : a_spell->effects) {
+			if (effect && effect->baseEffect && !effect->baseEffect->data.flags.all(EffectFlag::kHideInUI)) {
+				return effect;
+			}
+		}
+		return nullptr;
+	}
+
+	// A vanilla spell by its in-game name. Several spells can share a name (Ancano's "Sparks" has
+	// magnitude 1), so the strongest match wins. Tries each name in turn.
 	RE::SpellItem* FindSkyrimSpell(std::initializer_list<std::string_view> a_names)
 	{
 		auto* dataHandler = RE::TESDataHandler::GetSingleton();
@@ -54,6 +66,8 @@ namespace
 			return nullptr;
 		}
 		for (const auto name : a_names) {
+			RE::SpellItem* best = nullptr;
+			float          bestMagnitude = -1.0f;
 			for (auto* spell : dataHandler->GetFormArray<RE::SpellItem>()) {
 				if (!spell || spell->GetSpellType() != RE::MagicSystem::SpellType::kSpell || spell->effects.empty()) {
 					continue;
@@ -63,20 +77,17 @@ namespace
 					continue;
 				}
 				const char* spellName = spell->GetName();
-				if (spellName && name == spellName) {
-					return spell;
+				if (!spellName || name != spellName) {
+					continue;
+				}
+				const auto* effect = FirstEffect(spell);
+				if (effect && effect->effectItem.magnitude > bestMagnitude) {
+					best = spell;
+					bestMagnitude = effect->effectItem.magnitude;
 				}
 			}
-		}
-		return nullptr;
-	}
-
-	// The first visible effect of a spell.
-	const RE::Effect* FirstEffect(const RE::SpellItem* a_spell)
-	{
-		for (const auto* effect : a_spell->effects) {
-			if (effect && effect->baseEffect && !effect->baseEffect->data.flags.all(EffectFlag::kHideInUI)) {
-				return effect;
+			if (best) {
+				return best;
 			}
 		}
 		return nullptr;
@@ -194,9 +205,13 @@ namespace
 		const auto known = ScanKnownEffects();
 		LogKnownEffects(known, RecordUnlocks(known));
 
+		// Stage 3a only: the test spells are rebuilt from scratch on every load, so changes to
+		// their definitions take effect without starting a new game.
+		auto& recipes = Recipes();
+		std::erase_if(recipes, [](const Recipe& a_recipe) { return a_recipe.name.starts_with("Spellwright Test"); });
+
 		// A slot with no recipe must not stay on the player. This covers a missing co-save,
 		// an old-format recipe, and a custom spell whose effects were uninstalled.
-		auto& recipes = Recipes();
 		for (std::uint32_t i = 0; i < kSlotCount; ++i) {
 			auto* slot = GetSlot(i);
 			if (!slot || !player->HasSpell(slot)) {
@@ -209,13 +224,10 @@ namespace
 			}
 		}
 
-		// Stage 3a only: make sure the test spells exist.
-		if (recipes.empty()) {
-			logger::info("Post-load: no recipes found, creating the test spells.");
-			CreateTestSpells();
-			if (!recipes.empty()) {
-				RE::SendHUDMessage::ShowHUDMessage("Spellwright: test spells created.");
-			}
+		// Stage 3a only: create the test spells.
+		CreateTestSpells();
+		if (!recipes.empty()) {
+			RE::SendHUDMessage::ShowHUDMessage("Spellwright: test spells created.");
 		}
 
 		// Give the player every spell that has a recipe.

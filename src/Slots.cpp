@@ -95,6 +95,71 @@ namespace Spellwright
 		return true;
 	}
 
+	namespace
+	{
+		// The engine works out each effect's price when it loads a spell and stores it in Effect::cost.
+		// Effects we build start at zero, so we price them from an existing spell that uses the same
+		// effect: price = reference price x (our numbers / the reference's numbers).
+		struct CostReference
+		{
+			float         cost{ 0.0f };
+			float         magnitude{ 1.0f };
+			std::uint32_t duration{ 1 };
+			std::uint32_t area{ 0 };
+			std::string   spellName;
+		};
+
+		float CostShape(float a_magnitude, std::uint32_t a_duration, std::uint32_t a_area)
+		{
+			const float m = (std::max)(a_magnitude, 1.0f);
+			const float d = static_cast<float>((std::max)(a_duration, 1u));
+			const float area = 1.0f + static_cast<float>(a_area) / 10.0f;  // provisional, to be calibrated from logs
+			return std::pow(m * d, 1.1f) * area;
+		}
+
+		const CostReference* FindCostReference(RE::EffectSetting* a_effect)
+		{
+			static std::unordered_map<RE::EffectSetting*, CostReference> cache;
+			if (const auto it = cache.find(a_effect); it != cache.end()) {
+				return it->second.cost > 0.0f ? &it->second : nullptr;
+			}
+
+			CostReference best;
+			if (auto* dataHandler = RE::TESDataHandler::GetSingleton()) {
+				for (auto* spell : dataHandler->GetFormArray<RE::SpellItem>()) {
+					if (!spell || spell->GetSpellType() != RE::MagicSystem::SpellType::kSpell) {
+						continue;
+					}
+					const auto* file = spell->GetFile(0);
+					if (file && IEquals(file->GetFilename(), kPluginName)) {
+						continue;
+					}
+					for (const auto* effect : spell->effects) {
+						if (!effect || effect->baseEffect != a_effect || effect->cost <= 0.0f) {
+							continue;
+						}
+						const float strength = CostShape(effect->effectItem.magnitude, effect->effectItem.duration, 0);
+						const float bestStrength = CostShape(best.magnitude, best.duration, 0);
+						if (best.cost <= 0.0f || strength > bestStrength) {
+							best.cost = effect->cost;
+							best.magnitude = effect->effectItem.magnitude;
+							best.duration = effect->effectItem.duration;
+							best.area = effect->effectItem.area;
+							best.spellName = spell->GetName() ? spell->GetName() : "";
+						}
+					}
+				}
+			}
+			const auto& stored = cache.emplace(a_effect, std::move(best)).first->second;
+			return stored.cost > 0.0f ? &stored : nullptr;
+		}
+
+		bool IsHostileEffect(const RE::EffectSetting* a_effect)
+		{
+			return a_effect && (a_effect->IsHostile() || a_effect->IsDetrimental());
+		}
+	}
+
 	bool BuildSlot(const Recipe& a_recipe)
 	{
 		using CastingType = RE::MagicSystem::CastingType;
@@ -163,14 +228,13 @@ namespace Spellwright
 		slot->data.range = 0.0f;
 		slot->SetFullName(a_recipe.name.c_str());
 
-		// Let the game price the effects first: clear the manual-cost flag and run its own setup,
-		// which works out each effect's cost and the spell's hostile count and main effect.
+		// Let the game do its own setup first (main effect and so on), then price and flag things ourselves.
 		slot->data.flags.reset(RE::SpellItem::SpellFlag::kCostOverride);
 		slot->InitItemImpl();
 
 		std::int32_t hostile = 0;
-		for (const auto* effect : slot->effects) {
-			if (effect && effect->IsHostile()) {
+		for (std::size_t i = 0; i < count; ++i) {
+			if (IsHostileEffect(resolved[i])) {
 				++hostile;
 			}
 		}
@@ -181,12 +245,38 @@ namespace Spellwright
 			}
 		}
 
-		// Cost: the game's price for all effects, averaged, times 2 to the power (effects - 1).
-		const float engineSum = slot->CalculateMagickaCost(nullptr);
+		// Price each effect from a reference spell, then apply the curve:
+		// average of the effect prices, times 2 to the power (effects - 1).
+		float                    rawSum = 0.0f;
+		std::vector<std::string> priceNotes;
+		for (std::size_t i = 0; i < count; ++i) {
+			RE::Effect*       dest = pool[i];
+			const auto&       entry = a_recipe.effects[i];
+			const auto* const reference = FindCostReference(resolved[i]);
+			if (reference) {
+				const float ratio = CostShape(entry.magnitude, entry.duration, entry.area) /
+				                    CostShape(reference->magnitude, reference->duration, reference->area);
+				dest->cost = reference->cost * ratio;
+				priceNotes.push_back(std::format("'{}' priced from '{}' (it costs {:.2f} at magnitude {:.1f}, duration {}, area {}) -> {:.2f}",
+					resolved[i]->GetName(), reference->spellName, reference->cost, reference->magnitude,
+					reference->duration, reference->area, dest->cost));
+			} else {
+				const float shape = CostShape(entry.magnitude, entry.duration, entry.area);
+				dest->cost = (std::max)(resolved[i]->data.baseCost, 0.1f) * shape;
+				priceNotes.push_back(std::format("'{}' has no reference spell, so base cost {:.2f} x {:.2f} -> {:.2f}",
+					resolved[i]->GetName(), resolved[i]->data.baseCost, shape, dest->cost));
+			}
+			rawSum += dest->cost;
+		}
 		const float multiplier = static_cast<float>(1u << (count - 1));
-		const float curved = engineSum / static_cast<float>(count) * multiplier;
+		const float scale = multiplier / static_cast<float>(count);
+		for (std::size_t i = 0; i < count; ++i) {
+			pool[i]->cost *= scale;  // the effect prices now add up to the curved total
+		}
+		const float curved = rawSum * scale;
+		// The game adds the effect prices up, so the manual-cost flag stays off. The number is also kept
+		// in costOverride in case something reads it directly.
 		slot->data.costOverride = (std::max<std::int32_t>)(1, static_cast<std::int32_t>(std::lround(curved)));
-		slot->data.flags.set(RE::SpellItem::SpellFlag::kCostOverride);
 
 		logger::info("Slot {} built: '{}', {} effect(s), casting type {}, delivery {}.",
 			a_recipe.slot, a_recipe.name, count, a_recipe.castingType, a_recipe.delivery);
@@ -195,8 +285,11 @@ namespace Spellwright
 				i + 1, resolved[i]->GetName(), a_recipe.effects[i].magnitude,
 				a_recipe.effects[i].area, a_recipe.effects[i].duration);
 		}
-		logger::info("    game price of the effects {:.1f}, curve x{:.0f} on the average, final cost {}, game now reports {:.1f}, hostile effects {}.",
-			engineSum, multiplier, slot->data.costOverride, slot->CalculateMagickaCost(nullptr), slot->hostileCount);
+		for (const auto& note : priceNotes) {
+			logger::info("    {}", note);
+		}
+		logger::info("    effect prices add up to {:.2f}, curve x{:.0f} on the average gives {:.2f}, game reports {:.2f}, hostile effects {}.",
+			rawSum, multiplier, curved, slot->CalculateMagickaCost(nullptr), slot->hostileCount);
 		return true;
 	}
 
