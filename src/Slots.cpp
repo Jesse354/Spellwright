@@ -284,6 +284,12 @@ namespace Spellwright
 			logger::info("    effect {}: '{}' magnitude {:.1f}, area {}, duration {}.",
 				i + 1, resolved[i]->GetName(), a_recipe.effects[i].magnitude,
 				a_recipe.effects[i].area, a_recipe.effects[i].duration);
+			const auto& md = resolved[i]->data;
+			logger::info("        effect's own settings: casting type {}, delivery {}, archetype {}, projectile {}, explosion {}, "
+						 "hostile {}, detrimental {}, recover {}.",
+				static_cast<int>(md.castingType), static_cast<int>(md.delivery), static_cast<int>(md.archetype),
+				md.projectileBase != nullptr, md.explosion != nullptr,
+				md.flags.all(EffectFlag::kHostile), md.flags.all(EffectFlag::kDetrimental), md.flags.all(EffectFlag::kRecover));
 		}
 		for (const auto& note : priceNotes) {
 			logger::info("    {}", note);

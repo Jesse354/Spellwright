@@ -26,6 +26,7 @@ namespace
 
 	constexpr auto kFireAndForget = static_cast<std::int32_t>(RE::MagicSystem::CastingType::kFireAndForget);
 	constexpr auto kConcentration = static_cast<std::int32_t>(RE::MagicSystem::CastingType::kConcentration);
+	constexpr auto kTouch = static_cast<std::int32_t>(RE::MagicSystem::Delivery::kTouch);
 	constexpr auto kSelf = static_cast<std::int32_t>(RE::MagicSystem::Delivery::kSelf);
 	constexpr auto kAimed = static_cast<std::int32_t>(RE::MagicSystem::Delivery::kAimed);
 
@@ -132,45 +133,65 @@ namespace
 		}
 	}
 
-	// Four hard-coded test spells in slots 0 to 3.
+	// Hard-coded test spells in slots 0 to 6. They are a test matrix for how the engine treats
+	// self-targeted area spells, so the log and your observations show what a hook has to change.
 	void CreateTestSpells()
 	{
-		{  // A self-targeted fire burst: offensive effects must not hurt the caster.
+		const auto fireball = FindSkyrimSpell({ "Fireball", "Firebolt", "Fire Bolt" });
+		const auto healing = FindSkyrimSpell({ "Healing", "Fast Healing" });
+
+		const auto makeFire = [&](std::uint32_t a_slot, const char* a_name, std::int32_t a_delivery) {
 			Recipe recipe;
-			recipe.slot = 0;
-			recipe.name = "Spellwright Test 1: Fire Burst";
+			recipe.slot = a_slot;
+			recipe.name = a_name;
+			recipe.castingType = kFireAndForget;
+			recipe.delivery = a_delivery;
+			AddEffectFrom(recipe, fireball, 0.5f, 1.0f, 20);
+			AddTest(std::move(recipe));
+		};
+
+		// Fire, three deliveries, to see which one makes a burst that hurts others but not you.
+		makeFire(0, "Spellwright Test 1: Fire Self Area", kSelf);
+		makeFire(1, "Spellwright Test 2: Fire Touch Area", kTouch);
+		makeFire(2, "Spellwright Test 3: Fire Aimed Area", kAimed);
+
+		{  // Healing, self, area 20: the engine heals others but skipped the caster.
+			Recipe recipe;
+			recipe.slot = 3;
+			recipe.name = "Spellwright Test 4: Heal Self Area";
 			recipe.castingType = kFireAndForget;
 			recipe.delivery = kSelf;
-			AddEffectFrom(recipe, FindSkyrimSpell({ "Fireball", "Firebolt", "Fire Bolt" }), 1.0f, 1.0f, 20);
+			AddEffectFrom(recipe, healing, 3.0f, 1.0f, 20);
 			AddTest(std::move(recipe));
 		}
-		{  // A self-targeted healing burst: beneficial effects must include the caster.
+		{  // Same healing twice: one copy with no area (the caster) and one with an area (everyone else).
 			Recipe recipe;
-			recipe.slot = 1;
-			recipe.name = "Spellwright Test 2: Healing Burst";
+			recipe.slot = 4;
+			recipe.name = "Spellwright Test 5: Heal Self Plus Area";
 			recipe.castingType = kFireAndForget;
 			recipe.delivery = kSelf;
-			AddEffectFrom(recipe, FindSkyrimSpell({ "Healing", "Fast Healing" }), 3.0f, 1.0f, 20);
+			AddEffectFrom(recipe, healing, 3.0f, 1.0f, 0);
+			AddEffectFrom(recipe, healing, 3.0f, 1.0f, 20);
 			AddTest(std::move(recipe));
 		}
 		{  // Three effects on one beam: checks the 4/3 cost factor and mixed elements.
 			Recipe recipe;
-			recipe.slot = 2;
-			recipe.name = "Spellwright Test 3: Triple Beam";
+			recipe.slot = 5;
+			recipe.name = "Spellwright Test 6: Triple Beam";
 			recipe.castingType = kConcentration;
 			recipe.delivery = kAimed;
-			AddEffectFrom(recipe, FindSkyrimSpell({ "Flames" }), 1.0f, 1.0f, 0);
-			AddEffectFrom(recipe, FindSkyrimSpell({ "Frostbite" }), 1.0f, 1.0f, 0);
-			AddEffectFrom(recipe, FindSkyrimSpell({ "Sparks" }), 1.0f, 1.0f, 0);
+			AddEffectFrom(recipe, FindSkyrimSpell({ "Flames" }), 0.5f, 1.0f, 0);
+			AddEffectFrom(recipe, FindSkyrimSpell({ "Frostbite" }), 0.5f, 1.0f, 0);
+			AddEffectFrom(recipe, FindSkyrimSpell({ "Sparks" }), 0.5f, 1.0f, 0);
 			AddTest(std::move(recipe));
 		}
 		{  // A self buff with a raised magnitude: armor points.
 			Recipe recipe;
-			recipe.slot = 3;
-			recipe.name = "Spellwright Test 4: Ironflesh";
+			recipe.slot = 6;
+			recipe.name = "Spellwright Test 7: Ironflesh";
 			recipe.castingType = kFireAndForget;
 			recipe.delivery = kSelf;
-			AddEffectFrom(recipe, FindSkyrimSpell({ "Ironflesh", "Stoneflesh", "Oakflesh" }), 1.5f, 1.0f, 0);
+			AddEffectFrom(recipe, FindSkyrimSpell({ "Ironflesh", "Stoneflesh", "Oakflesh" }), 1.0f, 1.0f, 0);
 			AddTest(std::move(recipe));
 		}
 	}

@@ -20,17 +20,23 @@ git push
 3. Download the artifact when the run is green, and install `Spellwright.dll` into `Data/SKSE/Plugins`.
 4. Make sure the cleaned `Spellwright.esp` is in `Data` and ticked on.
 
-## Test
+## Test (build 3: a test matrix)
 
-1. Launch with `skse64_loader.exe` and **load an existing save**, not a new game.
-2. A message appears: "Spellwright: test spells created." Open the Magic menu and find the four test spells. They may be spread across schools.
-3. Check each one:
-   - **Test 1: Fire Burst** (self, fire and forget, fire damage, 20 ft). Stand next to an NPC or creature and cast it. Report whether (a) the others in the radius take fire damage, and (b) **you** take damage. You can watch your health bar.
-   - **Test 2: Healing Burst** (self, healing, 20 ft). First lower your health with the console: `player.damageav health 60`. Cast it. Report whether your health goes up, and whether a nearby follower or NPC is healed too.
-   - **Test 3: Triple Beam** (aimed concentration, fire, frost and shock). Check that the Magic menu lists three effects, then cast it at something. Report which damage types appear.
-   - **Test 4: Ironflesh** (self, armor at 1.5 times magnitude). Look at your armor rating before and after casting, and tell me both numbers.
-4. Write down the **magicka cost shown** in the Magic menu for each test spell.
-5. Save, quit to the desktop, start the game, and load the same save. There should be no "created" message. All four spells must still be there, with the same names and costs, and still work.
+Load your save. Seven spells appear; the message "Spellwright: test spells created." may not show, so check the Magic menu. Raise your magicka first so cost doesn't get in the way: open the console with `~` and type `player.modav magicka 3000`.
+
+For the fire and healing tests, stand a few steps from a friendly NPC (a guard or housecarl works; they may get angry). To read an NPC's health: open the console, click the NPC, and type `getav health`. Do that before and after each cast. For your own health, use the health bar.
+
+| Spell | What to report |
+|---|---|
+| 1 Fire Self Area | NPC health before and after. Did you take damage? Any visible fireball or burst? |
+| 2 Fire Touch Area | Same. Cast it at the NPC from arm's length. |
+| 3 Fire Aimed Area | Same. Cast it at the ground near the NPC (a normal fireball). |
+| 4 Heal Self Area | First run `player.damageav health 60`. Did you heal? Did the NPC (after `<NPC>.damageav health 30` with the NPC selected in the console)? |
+| 5 Heal Self Plus Area | Same as 4. This one has two copies of the effect, one for you and one for everyone around you. |
+| 6 Triple Beam | Cast it at the NPC for a second or two. Which damage types appear? Does the NPC lose health? |
+| 7 Ironflesh | Armor rating before and after. |
+
+Also write down the magicka cost shown for each spell.
 
 ## What the log should show
 
