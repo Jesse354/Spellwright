@@ -27,7 +27,7 @@ namespace
 	constexpr int           kPctMin = 25;
 	constexpr int           kPctMax = 300;
 	constexpr int           kPctStep = 25;
-	constexpr int           kButtonOffset = 100;  // added by the game to the pressed button, removed again below
+	constexpr int           kButtonOffset = 4;  // added by the game to the pressed button, removed again below
 
 	std::uint32_t g_hotkey = 34;  // DirectInput scan code, 34 = G. Set in Data/SKSE/Plugins/Spellwright.ini
 
@@ -82,8 +82,7 @@ namespace
 	void ShowBox(const std::string& a_body, const std::vector<std::string>& a_buttons, std::function<void(int)> a_handler)
 	{
 		auto* data = RE::UIMessageDataFactory::Create<RE::MessageBoxData>();
-		auto* queue = RE::UIMessageQueue::GetSingleton();
-		if (!data || !queue) {
+		if (!data) {
 			logger::error("Could not create a message box.");
 			return;
 		}
@@ -95,7 +94,8 @@ namespace
 		data->buttonPressOffset = static_cast<std::uint8_t>(kButtonOffset);
 		data->callback = RE::BSTSmartPointer<RE::IMessageBoxCallback>(
 			new BoxCallback(std::move(a_handler), static_cast<int>(a_buttons.size())));
-		queue->AddMessage(RE::BSFixedString(RE::MessageBoxMenu::MENU_NAME.data()), RE::UI_MESSAGE_TYPE::kShow, data);
+		logger::info("Showing a message box with {} button(s).", a_buttons.size());
+		RE::MessageBoxMenu::QueueMessage(data);
 	}
 
 	void Notify(const std::string& a_text)
@@ -773,7 +773,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 	// Sets up the log file: Documents/My Games/<Skyrim>/SKSE/<plugin name>.log
 	SKSE::Init(a_skse);
 
-	logger::info("Spellwright stage 3b (build 5) loaded.");
+	logger::info("Spellwright stage 3b (build 5c) loaded.");
 	logger::info("Skyrim runtime version: {}", a_skse->RuntimeVersion().string("."));
 	logger::info("SKSE version: 0x{:08X}", a_skse->SKSEVersion());
 
