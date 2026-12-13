@@ -1,0 +1,70 @@
+[15:14:08] BNetCK log opened (PC-64)
+[15:14:08] [BDK] Info: BDK Engine State Log (Info): BDK Creating
+[15:14:08] [BDK] Info: BDK Engine State Log (Info): BDK Starting
+[15:14:08] [BDK] Debug: BDK Engine State Log (Debug): BDK Running
+[15:14:08] BDK Initialized : Environment: Production, Version : 2.13.0.001 [Live] 
+[15:14:08] BDK Request (ID: 2): bnet::TitleStorage::Get
+[15:14:08] BDK Request (ID: 3): bnet::TitleStorage::Get
+[15:14:08] [BDK] Debug: BDK Network Log (Debug): 
+Sending request (3): GET api.bethesda.net/titlestorage/v2/slot/2?strict=true
+	Header: X-BNET-Agent: GENESIS;CK 1.16.236.0;BDK;2.13.0.001;STEAM;
+	Header: Accept: application/json
+	Header: Accept-Encoding: identity
+	Header: X-BNET-Key: VDV8e0tL...
+	Body: 
+[15:14:08] [BDK] Debug: BDK Network Log (Debug): 
+Sending request (4): POST api.bethesda.net/log/v5/events
+	Header: X-BNET-Agent: GENESIS;CK 1.16.236.0;BDK;2.13.0.001;STEAM;
+	Header: Accept: application/json
+	Header: Accept-Encoding: identity
+	Header: X-BNET-Key: VDV8e0tL...
+	Header: Content-Type: application/json
+	Body: { "events": [ { "metadata": { "eventType": "game_start", "gameEnvironment": "prod", "gameVersion": "CK 1.16.236.0", "timestamp": 1797113648200, "bdkVersion": "2.13.0.001"} , "data": { "persistent_uuid": "******", "platform_id": 10, "session_id": "658fe250-503a-4c59-9762-7d64f2304c12", "buid": null, "start_reason": 1} } ] } 
+[15:14:08] [BDK] Debug: BDK Network Log (Debug): 
+Sending request (2): GET api.bethesda.net/titlestorage/v2/slot/32?strict=true
+	Header: X-BNET-Agent: GENESIS;CK 1.16.236.0;BDK;2.13.0.001;STEAM;
+	Header: Accept: application/json
+	Header: Accept-Encoding: identity
+	Header: X-BNET-Key: VDV8e0tL...
+	Body: 
+[15:14:08] [BDK] Debug: BDK Network Log (Debug): 
+Sending request (1): POST api.bethesda.net/log/v5/events
+	Header: X-BNET-Agent: GENESIS;CK 1.16.236.0;BDK;2.13.0.001;STEAM;
+	Header: Accept: application/json
+	Header: X-BNET-Key: MzpRR0si...
+	Header: Content-Type: application/json
+	Body: { "events": [ { "metadata": { "eventType": "Information", "gameEnvironment": "prod", "gameVersion": "2.13.0.001", "timestamp": 1797113648200, "bdkVersion": "2.13.0.001"} , "data": { "platform_id": 10, "session_id": "658fe250-503a-4c59-9762-7d64f2304c12", "event_reason": "Information", "event_data": { "format_version": 1, "product_info": { "name": "GENESIS", "version": "CK 1.16.236.0" }, "bdk_info": { "type": "BDK", "version": "2.13.0.001" }, "target_info": { "platform": "Windows PC", "version": "" }} } } ] } 
+[15:14:08] [BDK] Debug: BDK Network Log (Debug): Response received (4): HTTP 200
+[15:14:08] [BDK] Debug: BDK Network Log (Debug): 	Body (4): {"code":2000,"message":"success"}
+[15:14:08] [BDK] Debug: BDK Network Log (Debug): Response received (1): HTTP 200
+[15:14:08] [BDK] Debug: BDK Network Log (Debug): 	Body (1): {"code":2000,"message":"success"}
+[15:14:08] [BDK] Debug: BDK Network Log (Debug): Response received (2): HTTP 200
+[15:14:08] [BDK] Debug: BDK Network Log (Debug): 	Body (2): {"platform":{"code":2000,"message":"success","response":{"upload_id":46560,"slot":32,"branch":null,"build":null,"checksum":"57ba3017d8fef6cce36da007b287223250bf4b41528622cdab2cd0f17a88c8dc","size":677,"status":1,"filename":"public/genesis/steam/32/6fb0810fff0a2e33fbaaff7cdf8048b6","public":1,"last_updated":"2024-06-06T19:00:35+0000","ctime":1717700433,"utime":1717700435,"download_url":"https://titlestorage.bethesda.net/public/genesis/steam/32/6fb0810fff0a2e33fbaaff7cdf8048b6","version_id":"SkeLzf8arNPz8RmXY8MGOby1Mnt8PMmq","entitlement":null}}}
+[15:14:08] [BDK] Debug: BDK Network Log (Debug): Response received (3): HTTP 200
+[15:14:08] [BDK] Debug: BDK Network Log (Debug): 	Body (3): {"platform":{"code":2000,"message":"success","response":{"upload_id":44281,"slot":2,"branch":null,"build":null,"checksum":"e1ffe8f10c2563b34ec4577045b8536decf2972ad133a9627b9443b18ffa48ad","size":107,"status":1,"filename":"public/genesis/steam/2/04a8752f74745bd70a5dc3c28dfbb795","public":1,"last_updated":"2024-02-07T23:21:55+0000","ctime":1707348112,"utime":1707348115,"download_url":"https://titlestorage.bethesda.net/public/genesis/steam/2/04a8752f74745bd70a5dc3c28dfbb795","version_id":"e6qCSzTJH0gLMPBa47Px.6qYzIx3uKG6","entitlement":null}}}
+[15:14:24] BDK Response (ID: 2): (null) [Result: Success(Success)] [Message: success] [Info: ]
+[15:14:24] BDK Request (ID: 5): bnet::TitleStorage::DownloadData::DownloadByChunk
+[15:14:24] BDK Response (ID: 3): (null) [Result: Success(Success)] [Message: success] [Info: ]
+[15:14:24] BDK Request (ID: 6): bnet::TitleStorage::DownloadData::DownloadByChunk
+[15:14:24] [BDK] Debug: BDK Network Log (Debug): 
+Sending request (6): GET https://titlestorage.bethesda.net/public/genesis/steam/2/04a8752f74745bd70a5dc3c28dfbb795
+	Body: 
+[15:14:24] [BDK] Debug: BDK Network Log (Debug): 
+Sending request (5): GET https://titlestorage.bethesda.net/public/genesis/steam/32/6fb0810fff0a2e33fbaaff7cdf8048b6
+	Body: 
+[15:14:24] [BDK] Debug: BDK Network Log (Debug): Response received (6): HTTP 200
+[15:14:24] [BDK] Debug: BDK Network Log (Debug): 	Body (6): Body: <binary: 107 bytes>
+[15:14:25] BDK Request (ID: 7): bnet::Mods::SearchDefaultCuratedLists
+[15:14:25] [BDK] Debug: BDK Network Log (Debug): 
+Sending request (7): GET api.bethesda.net/ugcmods/v2/curated?product=GENESIS;page=1;size=500;client=game;hardware_platforms=WINDOWS
+	Header: X-BNET-Agent: GENESIS;CK 1.16.236.0;BDK;2.13.0.001;STEAM;
+	Header: Accept: application/json
+	Header: Accept-Encoding: identity
+	Header: X-BNET-Key: VDV8e0tL...
+	Header: Accept-Language: en
+	Body: 
+[15:14:25] [BDK] Debug: BDK Network Log (Debug): Response received (5): HTTP 200
+[15:14:25] [BDK] Debug: BDK Network Log (Debug): 	Body (5): Body: <binary: 677 bytes>
+[15:14:25] [BDK] Debug: BDK Network Log (Debug): Response received (7): HTTP 200
+[15:14:25] [BDK] Debug: BDK Network Log (Debug): 	Body (7): {"platform":{"code":2000,"message":"success","response":{"size":500,"page":1,"from":1,"to":500,"total":7,"data":[{"id":"4faa0d17-2a68-4431-9e1c-6a74b94e2362","description":"List for the Banner carousel on game clients","hardware_platforms":["PLAYSTATION4","PLAYSTATION5","WINDOWS","XBOXONE","XBOXSERIESX"],"name":"Banner - Client","product":"GENESIS","used_by":"GAME","list_type":"STATIC","custom_data":null},{"id":"0db7d2d8-4120-483c-aa3c-b6a95e41b459","description":"List for the Featured carousel on game clients","hardware_platforms":["PLAYSTATION4","PLAYSTATION5","WINDOWS","XBOXONE","XBOXSERIESX"],"name":"Featured Creations - Client","product":"GENESIS","used_by":"GAME","list_type":"STATIC","custom_data":null},{"id":"8ee97a91-41a6-4edd-931e-86852d38a77c","description":"","hardware_platforms":["WINDOWS","XBOXONE","XBOXSERIESX"],"name":"Themed Features - Combat Master","product":"GENESIS","used_by":"ALL","list_type":"STATIC","custom_data":{"Label":{"French":"Thème : Maîtrise du combat","German":"Thematische Besonderheiten: Kampfmeister","Polish":"Tematyczne – mistrzostwo walki","English":"Themed Features - Combat Master","Italian":"Tema - Maestria nel combattimento","Russian":"Тема: боевое искусство","Spanish":"Temas: Maestro de combate","Japanese":"テーマ - 戦闘マスター","Portuguese":"Tema: Mestre do Combate","Portuguese-Brazil":"Tema: Mestre do Combate","Chinese, Simplified":"精选主题 - 战斗大师","Chinese, Traditional":"主題精選：戰鬥高手"},"DisplayOrder":1}},{"id":"2ca079d0-9ba1-4aba-8672-fa4e8fe82577","description":"Description","hardware_platforms":["WINDOWS","XBOXONE"],"name":"Themed Features - Future Fashion","product":"GENESIS","used_by":"ALL","list_type":"STATIC","custom_data":{"Label":{"French":"Thème : Mode du futur","German":"Thematische Besonderheiten: Zukunftsmode","Polish":"Tematyczne – moda przyszłości","English":"Themed Features - Future Fashion","Italian":"Tema - Moda del futuro","Russian":"Тема: мо�
+[15:14:25] BDK Response (ID: 7): bnet::Mods::SearchDefaultCuratedLists [Result: Success(Success)] [Message: success] [Info: ]

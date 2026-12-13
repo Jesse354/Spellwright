@@ -14,7 +14,8 @@ namespace Spellwright
 	inline constexpr std::string_view kPluginName = "Spellwright.esp";
 	inline constexpr std::uint32_t    kSlotCount = 128;
 	inline constexpr std::uint32_t    kFirstSlotLocalID = 0x800;
-	inline constexpr std::size_t      kMaxEffects = 3;
+	inline constexpr std::size_t      kMaxEffects = 12;  // all effects of up to three spells
+	inline constexpr std::size_t      kMaxSpells = 3;
 
 	inline bool IEquals(std::string_view a_lhs, std::string_view a_rhs)
 	{
@@ -34,7 +35,9 @@ namespace Spellwright
 	// One effect of a custom spell, with the values the player chose.
 	struct EffectEntry
 	{
-		FormRef       effect;  // a magic effect (MGEF)
+		FormRef       effect;       // a magic effect (MGEF)
+		FormRef       sourceSpell;  // the known spell this effect was copied from
+		std::uint32_t sourceIndex{ 0 };  // which of that spell's effects it is
 		float         magnitude{ 0.0f };
 		std::uint32_t area{ 0 };      // feet, 0 = target only
 		std::uint32_t duration{ 0 };  // seconds, 0 = instant

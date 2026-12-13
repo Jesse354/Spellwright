@@ -1,0 +1,227 @@
+EditorWarnings.txt log opened (PC-64)
+HAVOK: Unable to to hkCompatFormats.dll from executable directory.  Will not be able to version Havok assets.
+MASTERFILE: Missing AssetDB checkpoint file!
+RENDERING:				Warning: Your graphics drivers are 366 days old. Old or out of date graphics drivers may cause crashes in the Creation Renderer. Please install a more recent graphics driver from your device manufacturer.
+SHADERS:				Shader pipeline library is out of date and requires rebuilding
+EDITOR:				Network request failed. Url=https://assetmgr.bgs.local/config/Genesis Reason=(3) Host assetmgr.bgs.local not found
+EDITOR:				Query operation failed. Name=Opening Database, Reason=Can't connect to MySQL server on 'localhost' (10061) QMYSQL: Unable to connect
+PERFORMANCE:				Accessing the DB while the materials are loading stalls the caller thread
+ANIMATION:				Desired tag name "VehicleJostleUp" is missing from action or state table.
+ANIMATION:				Desired tag name "VehicleJostleDown" is missing from action or state table.
+ANIMATION:				Flag was added to anim_flags.xtbl but hasn't been added to game
+ANIMATION:				Flag was added to anim_flags.xtbl but hasn't been added to game
+ANIMATION:				Flag was added to anim_flags.xtbl but hasn't been added to game
+SYSTEM:				[SerializeDB] res:894E9202:7A9B9592:0074616D: DirectoryComponent contains unknown ID 160013
+SYSTEM:				[SerializeDB] res:E4B546BA:1D175404:0074616D: DirectoryComponent contains unknown ID 170772
+SYSTEM:				[SerializeDB] res:E4B546BA:841E05BE:0074616D: DirectoryComponent contains unknown ID 170765
+MATERIALS:				[BSMaterial] Loaded compiled DB Materials/MaterialsBeta.cdb built with 1.16.244.0
+MATERIALS:				[BSMaterial] Created 106 new empty objects in 972.5 milliseconds
+AUDIO:				Failed to load Wwise metadata for base game SoundBank at path: Sound/Soundbanks/1355168291.json
+AUDIO:				Failed to load Wwise metadata for base game SoundBank at path: Sound/Soundbanks/2286754810.json
+AUDIO:				Failed to load Wwise metadata for base game SoundBank at path: Sound/Soundbanks/2504128367.json
+AUDIO:				Failed to load Wwise metadata for base game SoundBank at path: Sound/Soundbanks/2386287517.json
+AUDIO:				Failed to load Wwise metadata for base game SoundBank at path: Sound/Soundbanks/1134823960.json
+AUDIO:				Failed to load Wwise metadata for base game SoundBank at path: Sound/Soundbanks/2707475142.json
+AUDIO:				Failed to load Wwise metadata for base game SoundBank at path: Sound/Soundbanks/2421667327.json
+AUDIO:				Failed to load Wwise metadata for base game SoundBank at path: Sound/Soundbanks/2605676667.json
+AUDIO:				Failed to load Wwise metadata for base game SoundBank at path: Sound/Soundbanks/2404595361.json
+AUDIO:				Failed to load Wwise metadata for base game SoundBank at path: Sound/Soundbanks/2272492967.json
+AUDIO:				Failed to load Wwise metadata for base game SoundBank at path: Sound/Soundbanks/2524304486.json
+AUDIO:				Failed to load Wwise metadata for base game SoundBank at path: Sound/Soundbanks/1453598752.json
+AUDIO:				Failed to load Wwise metadata for base game SoundBank at path: Sound/Soundbanks/2690947783.json
+AUDIO:				Failed to load Wwise metadata for base game SoundBank at path: Sound/Soundbanks/2858723854.json
+AUDIO:				Failed to load Wwise metadata for base game SoundBank at path: Sound/Soundbanks/2439430599.json
+AUDIO:				No Wwise Init Bank found...
+AUDIO:				LocalErrorCallback: Cannot open file: 0
+AUDIO:				LocalErrorCallback: Bank Load Failed
+AUDIO:				Failed to load Wwise Bank  with result code: 2
+AUDIO:				Unable to get default RTPC for Audio Setting: $Master
+AUDIO:				Unable to get default RTPC for Audio Setting: $Effects
+AUDIO:				Unable to get default RTPC for Audio Setting: $Voice
+AUDIO:				Unable to get default RTPC for Audio Setting: $Music
+AUDIO:				Unable to get default RTPC for Audio Setting: $Footsteps
+AUDIO:				Unable to get default RTPC for Audio Setting: $FootstepsNPC
+MODELS:				Could not find model Meshes\TranslateGizmo.NIF
+MODELS:				Could not find model Meshes\RotateGizmo.NIF
+MODELS:				Could not find model Meshes\ScaleGizmo.NIF
+PARTICLE_ENGINE:				FindOrCreateMaterial: Failed to load Data/Materials/Effects/Liquids/GooLiquidMesh.mat
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel02_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/JunkDebris03_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel02_meshParticle.nif
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel02_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/ShipPanel01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/ShipPanel02_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/ShipPanel03_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/JunkDebris01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/JunkDebris02_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/JunkDebris03_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/ShipPanel01_meshParticle.nif
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+MODELS:				Could not find model Data/Meshes/Landscape/Caves/Clutter/CaveClutterRockSharpSm02.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Caves/Clutter/CaveClutterRockSharpSm03.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel01_meshParticle.nif
+MODELS:				Could not find model C:/projects/Genesis/Build/PC/Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/ShipPanel05_meshParticle.nif
+RENDERING:				Packing vertex position with coordinate outside given range -- Coordinate: [-512.000000 -512.000000 0.000000]  Range: 512.000000
+TEXTURES:				Failed to load texture: Textures\Effects\LUTs\NaturalColorLUT.dds
+TEXTURES:				Failed to load texture: textures\cubemaps\cell_previewwindowcube.dds
+MODELS:				Could not find model Data/Meshes/Effects/MeshParticleModels/ParticleStone01.nif
+MODELS:				Could not find model Data/Meshes/Effects/MeshParticleModels/ParticleStone01.nif
+DEFAULT:				Failed to get template list for category: ShaderModels
+MODELS:				PreviewWidget::SetupPreviewObject: Failed to load the model: Data/EditorFiles/Primitives/VCPreviewCube01.nif
+MODELS:				PreviewWidget::SetupPreviewObject: Failed to load the model: Data/EditorFiles/Primitives/VCPreviewSphere01.nif
+DEFAULT:				Failed to get template list for category: ShaderModels
+DEFAULT:				Failed to get template list for category: Bundles
+MODELS:				Could not find model Data/Meshes/Effects/CreatureEffectsGeneric/TerrormorphCyst01.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm01_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm04_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm04_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/SetDressing/Artifacts/ParticleMesh_ArtifactCrystal.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm01_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm02_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm03_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm04_MeshParticle.nif
+PARTICLE_ENGINE:				Failed to find VFX LOD curve preset for ID: 1
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/ShipPanel01_meshParticle.nif
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+MODELS:				Could not find model Data/Meshes/Landscape/Caves/Clutter/CaveClutterRockSharpSm02.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Caves/Clutter/CaveClutterRockSharpSm03.nif
+MODELS:				Could not find model Data/Meshes/Effects/MeshParticleModels/ParticleStone01.nif
+MODELS:				Could not find model Data/Meshes/Effects/MeshParticleModels/ParticleStone01.nif
+MODELS:				Could not find model Data/Meshes/Effects/ImpactEffects/FloraMineralDeposit02.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Caves/Clutter/CaveClutterRockSharpSm02.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Caves/Clutter/CaveClutterRockSharpSm03.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Caves/Clutter/CaveClutterRockSharpSm02.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Caves/Clutter/CaveClutterRockSharpSm03.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Caves/Clutter/CaveClutterRockSharpSm02.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Caves/Clutter/CaveClutterRockSharpSm03.nif
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm02_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm02_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm01_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm04_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm03_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm04_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/SetDressing/Artifacts/ParticleMesh_ArtifactCrystal.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Caves/Clutter/CaveClutterRockSharpSm04.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Caves/Clutter/CaveClutterRockSharpSm05.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/ShipPanel02_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel02_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/ShipPanel01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/ShipPanel02_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/ShipPanel03_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/JunkDebris01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/JunkDebris02_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/JunkDebris03_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/ShipPanel06_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/ShipPanel01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/ShipPanel01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/ShipPanel05_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/ShipPanel05_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/SetDressing/Artifacts/ParticleMesh_ArtifactCrystal.nif
+MODELS:				Could not find model Data/Meshes/Furniture/Creatures/HeatLeechPod/HeatLeechPod_Chunk01.nif
+MODELS:				Could not find model Data/Meshes/Furniture/Creatures/HeatLeechPod/HeatLeechPod_Chunk04.nif
+MODELS:				Could not find model Data/Meshes/Effects/MeshParticleModels/ParticleStone01.nif
+MODELS:				Could not find model Data/Meshes/Effects/MeshParticleModels/ParticleStone01.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/JunkDebris02_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/JunkDebris06_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/ShipPanel06_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Caves/Clutter/CaveClutterRockSharpSm02.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Caves/Clutter/CaveClutterRockSharpSm03.nif
+MODELS:				Could not find model Data/Meshes/SetDressing/Artifacts/ParticleMesh_ArtifactCrystal.nif
+MODELS:				Could not find model Data/Meshes/Effects/MeshParticleModels/ParticleStone01.nif
+MODELS:				Could not find model Data/Meshes/Effects/MeshParticleModels/ParticleStone01.nif
+MODELS:				Could not find model Data/Meshes/Effects/MeshParticleModels/ParticleStone01.nif
+MODELS:				Could not find model Data/Meshes/Effects/MeshParticleModels/ParticleStone01.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Rocks/Generic/RockGenericTiny03.nif
+MODELS:				Could not find model Data/Meshes/Effects/MeshParticleModels/ParticleStone01.nif
+MODELS:				Could not find model Data/Meshes/Effects/MeshParticleModels/ParticleStone01.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Caves/Clutter/CaveClutterRockSharpSm02.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Caves/Clutter/CaveClutterRockSharpSm03.nif
+MODELS:				Could not find model Data/Meshes/Effects/MeshParticleModels/ParticleStone01.nif
+MODELS:				Could not find model Data/Meshes/Effects/MeshParticleModels/ParticleStone01.nif
+MODELS:				Could not find model Data/Meshes/SetDressing/Artifacts/ParticleMesh_ArtifactCrystal.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/ShipPanel01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/ShipPanel02_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/MeshParticleModels/ParticleStone01.nif
+MODELS:				Could not find model Data/Meshes/Effects/MeshParticleModels/ParticleStone01.nif
+MODELS:				Could not find model Data/Meshes/Effects/MeshParticleModels/ParticleStone01.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm01_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm04_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm04_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Rocks/Generic/RockGenericTiny03.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Rocks/Generic/RockGenericTiny03.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Caves/Mine/Clutter/CaveMineRockSm01.nif
+MODELS:				Could not find model Data/Meshes/SetDressing/Artifacts/ParticleMesh_ArtifactCrystal.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Rocks/Generic/RockGenericTiny03.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel01_meshParticle.nif
+PARTICLE_ENGINE:				Validate multiple output
+MODELS:				Could not find model Data/Meshes/Landscape/Rocks/Generic/RockGenericTiny03.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Rocks/Generic/RockGenericTiny03.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Rocks/Generic/RockGenericTiny03.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/JunkDebris03_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/JunkDebris05_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/ShipPanel06_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/ShipPanel01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/JunkDebris02_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/JunkDebris01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/JunkDebris02_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel02_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/ShipPanel06_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm01_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm04_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm04_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/JunkDebris04_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/JunkDebris06_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/ShipPanel03_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/JunkDebris01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel02_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm01_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm02_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm03_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm04_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm04_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/SmallChunkPanel01_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/ShipDamage/ShipGeometryMeshParticles/ShipPanel02_meshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm02_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm02_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm01_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm04_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/Effects/Explosions/MeshParticles/AsteroidChunkSm03_MeshParticle.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Resources/Ore/ResourceWaterOre01.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Caves/Clutter/CaveClutterRockSharpSm02.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Caves/Clutter/CaveClutterRockSharpSm03.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Caves/Clutter/CaveClutterRockSharpSm02.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Caves/Clutter/CaveClutterRockSharpSm03.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Caves/Clutter/CaveClutterRockSharpSm02.nif
+MODELS:				Could not find model Data/Meshes/Landscape/Caves/Clutter/CaveClutterRockSharpSm03.nif
+PARTICLE_ENGINE:				Validate multiple output
+MODELS:				Could not find model Data/Meshes/Landscape/Rocks/Generic/RockGenericTiny03.nif
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
