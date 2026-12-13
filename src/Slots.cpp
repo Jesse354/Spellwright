@@ -94,14 +94,28 @@ namespace Spellwright
 					return false;
 				}
 
+				// Price from what the game itself charges for the source spell, split among its
+				// effects by their own cost. An unchanged copy then costs exactly what the original does.
 				const RE::Effect* reference = source->effects[entry.sourceIndex];
-				float             cost = 0.0f;
-				if (reference->cost > 0.0f) {
-					cost = reference->cost *
-					       CostShape(entry.magnitude, entry.duration) /
-					       CostShape(reference->effectItem.magnitude, reference->effectItem.duration);
-				} else {
-					cost = (std::max)(effect->data.baseCost, 0.1f) * CostShape(entry.magnitude, entry.duration);
+				float             sumCosts = 0.0f;
+				for (const auto* other : source->effects) {
+					if (other) {
+						sumCosts += (std::max)(other->cost, 0.0f);
+					}
+				}
+				const float sourceTotal = source->CalculateMagickaCost(nullptr);
+				const float share = sumCosts > 0.0f ? (std::max)(reference->cost, 0.0f) / sumCosts :
+				                                      1.0f / static_cast<float>(source->effects.size());
+				float       referenceCost = share * sourceTotal;
+				if (referenceCost <= 0.0f) {
+					referenceCost = (std::max)(effect->data.baseCost, 0.1f) * CostShape(reference->effectItem.magnitude, reference->effectItem.duration);
+				}
+				const float cost = referenceCost *
+				                   CostShape(entry.magnitude, entry.duration) /
+				                   CostShape(reference->effectItem.magnitude, reference->effectItem.duration);
+				if (a_log) {
+					logger::info("    price basis: '{}' costs {:.2f} in the game (effect {} of {} takes {:.2f}), this effect now {:.2f}.",
+						source->GetName(), sourceTotal, entry.sourceIndex + 1, source->effects.size(), referenceCost, cost);
 				}
 
 				a_out.effects.push_back(effect);
@@ -274,10 +288,20 @@ namespace Spellwright
 		for (std::size_t i = 0; i < count; ++i) {
 			pool[i]->cost = resolved.costs[i] * scale;
 		}
-		if (!slot->avEffectSetting) {
-			if (const auto* costliest = slot->GetCostliestEffectItem()) {
-				slot->avEffectSetting = costliest->baseEffect;
+		// The magic menu school and the casting visuals come from the main effect. Use the same one the
+		// source spell used for its costliest visible effect.
+		{
+			std::size_t best = 0;
+			float       bestCost = -1.0f;
+			for (std::size_t i = 0; i < count; ++i) {
+				if (!resolved.effects[i]->data.flags.all(EffectFlag::kHideInUI) && resolved.costs[i] > bestCost) {
+					bestCost = resolved.costs[i];
+					best = i;
+				}
 			}
+			slot->avEffectSetting = resolved.sources[best]->avEffectSetting ? resolved.sources[best]->avEffectSetting : resolved.effects[best];
+			logger::info("    main effect: '{}', school skill {}.", slot->avEffectSetting->GetName(),
+				static_cast<int>(slot->avEffectSetting->GetMagickSkill()));
 		}
 
 		const float curved = raw * scale;

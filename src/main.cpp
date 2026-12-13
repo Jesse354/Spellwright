@@ -130,6 +130,8 @@ namespace
 		std::vector<RE::SpellItem*> candidates;
 		std::size_t                 cursor{ 0 };
 		int                         page{ 0 };
+		int                         school{ -1 };  // -1 = choosing a school
+		int                         spellPage{ 0 };
 		std::vector<Step>           history;
 		Step                        step{ Step::Choose };
 	};
@@ -154,7 +156,15 @@ namespace
 	}
 
 	// One line describing an effect with a magnitude and duration scale applied.
-	std::string EffectLine(const RE::Effect* a_effect, int a_magnitudePct, int a_durationPct)
+	bool DurationUsed(const RE::SpellItem* a_spell, const RE::Effect* a_effect)
+	{
+		// Duration only applies to effects that really last: more than one second in the source spell.
+		// Instant effects (most Destruction spells, healing) and concentration spells have no duration step.
+		return a_spell->GetCastingType() != RE::MagicSystem::CastingType::kConcentration && EffectUsesDuration(a_effect) &&
+		       a_effect->effectItem.duration > 1;
+	}
+
+	std::string EffectLine(const RE::SpellItem* a_spell, const RE::Effect* a_effect, int a_magnitudePct, int a_durationPct)
 	{
 		const float magnitude = a_effect->effectItem.magnitude *
 		                        (EffectUsesMagnitude(a_effect) ? static_cast<float>(a_magnitudePct) / 100.0f : 1.0f);
@@ -162,7 +172,7 @@ namespace
 		if (EffectUsesMagnitude(a_effect) && magnitude > 0.0f) {
 			line += std::format(", magnitude {:.0f}", magnitude);
 		}
-		if (EffectUsesDuration(a_effect)) {
+		if (DurationUsed(a_spell, a_effect)) {
 			const auto duration = static_cast<std::uint32_t>(std::lround(
 				static_cast<float>(a_effect->effectItem.duration) * static_cast<float>(a_durationPct) / 100.0f));
 			line += std::format(", {} s", (std::max)(duration, 1u));
@@ -178,7 +188,7 @@ namespace
 		std::string text;
 		for (const auto* effect : a_pick.spell->effects) {
 			if (EffectIsVisible(effect)) {
-				text += "\n  " + EffectLine(effect, a_pick.magnitudePct, a_pick.durationPct);
+				text += "\n  " + EffectLine(a_pick.spell, effect, a_pick.magnitudePct, a_pick.durationPct);
 			}
 		}
 		return text;
@@ -197,7 +207,7 @@ namespace
 	bool DurationApplies(const RE::SpellItem* a_spell)
 	{
 		for (const auto* effect : a_spell->effects) {
-			if (EffectUsesDuration(effect)) {
+			if (DurationUsed(a_spell, effect)) {
 				return true;
 			}
 		}
@@ -240,7 +250,7 @@ namespace
 				if (EffectUsesMagnitude(effect)) {
 					entry.magnitude *= static_cast<float>(pick.magnitudePct) / 100.0f;
 				}
-				if (EffectUsesDuration(effect)) {
+				if (DurationUsed(pick.spell, effect)) {
 					entry.duration = (std::max)(1u, static_cast<std::uint32_t>(std::lround(
 														static_cast<float>(effect->effectItem.duration) *
 														static_cast<float>(pick.durationPct) / 100.0f)));
@@ -278,6 +288,10 @@ namespace
 	{
 		g_draft.history.push_back(g_draft.step);
 		g_draft.step = a_next;
+		if (a_next == Step::Choose) {
+			g_draft.school = -1;
+			g_draft.spellPage = 0;
+		}
 		ShowStep(a_next);
 	}
 
@@ -322,6 +336,10 @@ namespace
 			g_draft.picks.pop_back();
 		}
 		g_draft.step = previous;
+		if (previous == Step::Choose) {
+			g_draft.school = -1;
+			g_draft.spellPage = 0;
+		}
 		ShowStep(previous);
 	}
 
@@ -341,6 +359,34 @@ namespace
 		}
 		return filtered;
 	}
+
+	// Schools, in the order the magic menu lists them. Anything else goes under "Other".
+	int SchoolOf(const RE::SpellItem* a_spell)
+	{
+		for (const auto* effect : a_spell->effects) {
+			if (!EffectIsVisible(effect)) {
+				continue;
+			}
+			switch (effect->baseEffect->GetMagickSkill()) {
+			case RE::ActorValue::kAlteration:
+				return 0;
+			case RE::ActorValue::kConjuration:
+				return 1;
+			case RE::ActorValue::kDestruction:
+				return 2;
+			case RE::ActorValue::kIllusion:
+				return 3;
+			case RE::ActorValue::kRestoration:
+				return 4;
+			default:
+				return 5;
+			}
+		}
+		return 5;
+	}
+
+	constexpr const char* kSchoolNames[] = { "Alteration", "Conjuration", "Destruction", "Illusion", "Restoration", "Other" };
+	constexpr int         kSpellsPerPage = 7;
 
 	void ShowChoose()
 	{
@@ -362,43 +408,108 @@ namespace
 				});
 			return;
 		}
-		g_draft.cursor = (std::min)(g_draft.cursor, g_draft.candidates.size() - 1);
 
-		auto*       spell = g_draft.candidates[g_draft.cursor];
-		Pick        view{ spell, 100, 100 };
-		auto* const player = RE::PlayerCharacter::GetSingleton();
-		std::string body = g_draft.picks.empty() ? "Choose a spell to craft from" : "Choose a spell to add";
-		body += std::format("  ({} of {})\n\n{}\n{}, {}, cost {:.0f}{}", g_draft.cursor + 1, g_draft.candidates.size(),
-			spell->GetName(), CastingText(spell->GetCastingType()), DeliveryText(spell->GetDelivery()),
-			spell->CalculateMagickaCost(player), SpellEffectLines(view));
-
-		std::vector<std::string> buttons{ "Select", "Next spell", "Previous spell", "Cancel" };
-		if (canGoBack) {
-			buttons.push_back("Back");
+		// Only schools the player has spells in are listed.
+		int counts[6] = {};
+		for (const auto* spell : g_draft.candidates) {
+			++counts[SchoolOf(spell)];
 		}
-		ShowBox(body, buttons, [](int a_button) {
-			const auto count = g_draft.candidates.size();
-			switch (a_button) {
-			case 0:
-				g_draft.current = Pick{ g_draft.candidates[g_draft.cursor], 100, 100 };
-				Advance(Step::Choose);
-				break;
-			case 1:
-				g_draft.cursor = (g_draft.cursor + 1) % count;
-				ShowChoose();
-				break;
-			case 2:
-				g_draft.cursor = (g_draft.cursor + count - 1) % count;
-				ShowChoose();
-				break;
-			case 4:
-				Back();
-				break;
-			default:
-				Cancel();
-				break;
+		std::vector<int> schools;
+		for (int i = 0; i < 6; ++i) {
+			if (counts[i] > 0) {
+				schools.push_back(i);
 			}
-		});
+		}
+		if (g_draft.school == -1 && schools.size() == 1) {
+			g_draft.school = schools.front();
+		}
+		const std::string intro = g_draft.picks.empty() ? "Choose a spell to craft from" : "Choose a spell to add";
+
+		// Step A: pick a school.
+		if (g_draft.school == -1) {
+			std::vector<std::string> buttons;
+			for (const int school : schools) {
+				buttons.push_back(std::format("{} ({})", kSchoolNames[school], counts[school]));
+			}
+			buttons.push_back("Cancel");
+			const auto schoolCount = schools.size();
+			if (canGoBack) {
+				buttons.push_back("Back");
+			}
+			ShowBox(intro + ": choose a school", buttons, [schools, schoolCount](int a_button) {
+				if (a_button >= 0 && static_cast<std::size_t>(a_button) < schoolCount) {
+					g_draft.school = schools[a_button];
+					g_draft.spellPage = 0;
+					ShowChoose();
+				} else if (static_cast<std::size_t>(a_button) == schoolCount + 1) {
+					Back();
+				} else {
+					Cancel();
+				}
+			});
+			return;
+		}
+
+		// Step B: pick a spell from that school.
+		std::vector<RE::SpellItem*> inSchool;
+		for (auto* spell : g_draft.candidates) {
+			if (SchoolOf(spell) == g_draft.school) {
+				inSchool.push_back(spell);
+			}
+		}
+		const int pages = (std::max)(1, (static_cast<int>(inSchool.size()) + kSpellsPerPage - 1) / kSpellsPerPage);
+		g_draft.spellPage = (std::min)(g_draft.spellPage, pages - 1);
+		const int start = g_draft.spellPage * kSpellsPerPage;
+		const int end = (std::min)(static_cast<int>(inSchool.size()), start + kSpellsPerPage);
+
+		auto* const              player = RE::PlayerCharacter::GetSingleton();
+		std::vector<std::string> buttons;
+		std::vector<RE::SpellItem*> shown;
+		for (int i = start; i < end; ++i) {
+			shown.push_back(inSchool[i]);
+			buttons.push_back(std::format("{}  ({})", inSchool[i]->GetName(),
+				static_cast<int>(std::lround(inSchool[i]->CalculateMagickaCost(player)))));
+		}
+		const int  spellButtons = static_cast<int>(shown.size());
+		const bool multiplePages = pages > 1;
+		if (multiplePages) {
+			buttons.push_back(std::format("More spells (page {} of {})", g_draft.spellPage + 1, pages));
+		}
+		buttons.push_back("Back");
+		buttons.push_back("Cancel");
+
+		ShowBox(std::format("{}: {}\nThe number after each spell is its magicka cost.", intro, kSchoolNames[g_draft.school]),
+			buttons, [shown, spellButtons, multiplePages, pages, schoolCount = schools.size(), canGoBack](int a_button) {
+				if (a_button >= 0 && a_button < spellButtons) {
+					g_draft.current = Pick{ shown[a_button], 100, 100 };
+					g_draft.school = -1;
+					g_draft.spellPage = 0;
+					Advance(Step::Choose);
+					return;
+				}
+				int next = spellButtons;
+				if (multiplePages && a_button == next) {
+					g_draft.spellPage = (g_draft.spellPage + 1) % pages;
+					ShowChoose();
+					return;
+				}
+				if (multiplePages) {
+					++next;
+				}
+				if (a_button == next) {  // Back
+					if (schoolCount > 1) {
+						g_draft.school = -1;
+						g_draft.spellPage = 0;
+						ShowChoose();
+					} else if (canGoBack) {
+						Back();
+					} else {
+						Cancel();
+					}
+				} else {
+					Cancel();
+				}
+			});
 	}
 
 	void ShowName()
@@ -609,6 +720,9 @@ namespace
 			Notify("Spellwright: the Grimoire will not open in combat.");
 			return;
 		}
+		if (auto* ui = RE::UI::GetSingleton(); ui && ui->IsMenuOpen(RE::MessageBoxMenu::MENU_NAME)) {
+			return;  // a flow is already on screen
+		}
 		g_draft = Draft{};
 		logger::info("Crafting started.");
 		ShowChoose();
@@ -773,7 +887,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 	// Sets up the log file: Documents/My Games/<Skyrim>/SKSE/<plugin name>.log
 	SKSE::Init(a_skse);
 
-	logger::info("Spellwright stage 3b (build 5c) loaded.");
+	logger::info("Spellwright stage 3b (build 5e) loaded.");
 	logger::info("Skyrim runtime version: {}", a_skse->RuntimeVersion().string("."));
 	logger::info("SKSE version: 0x{:08X}", a_skse->SKSEVersion());
 

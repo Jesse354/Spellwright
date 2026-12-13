@@ -9,7 +9,7 @@ Steps: pick spell -> name (TEMPORARY test name) -> magnitude -> duration (skippe
 
 Please test:
 1. Make a copy of Flames (all steps), check it casts. Try Back at every step, and Cancel at every step.
-2. Pick a magnitude value (one click): do the costs on the buttons match the final cost? Does the final cost match the spell menu (minus perk discount)?
+2. Pick a magnitude value (one click; no duration step on concentration or instant spells): do the costs on the buttons match the final cost? Does the final cost match the spell menu (minus perk discount)?
 3. Clone Fire Storm (self area) - does it burst around you, without hurting you?
 4. Clone Grand Healing - does it heal you and people nearby?
 5. Clone Fireball (aimed) - damage vs. described.
