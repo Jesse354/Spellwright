@@ -47,27 +47,35 @@ jobs:
           $caprica = Get-ChildItem -Path "tools/caprica" -Filter "Caprica.exe" -Recurse | Select-Object -First 1
           if (-not $caprica) { throw "Caprica.exe not found after extraction." }
 
-          $outDir = "build/papyrus"
+          $outDir = (Join-Path (Get-Location) "build/papyrus")
           New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 
+          $scriptDir = (Resolve-Path "papyrus/Source/Scripts").Path
           $imports = @(
-            "papyrus/Source/Scripts",
-            "tools/papyrus-headers/skyui/source",
-            "tools/papyrus-headers/skse64/source",
-            "tools/papyrus-headers/sse/source"
+            $scriptDir,
+            (Resolve-Path "tools/papyrus-headers/skyui/source").Path,
+            (Resolve-Path "tools/papyrus-headers/skse64/source").Path,
+            (Resolve-Path "tools/papyrus-headers/sse/source").Path
           ) -join ";"
 
-          $flags = "tools/papyrus-headers/sse/source/TESV_Papyrus_Flags.flg"
+          $flags = (Resolve-Path "tools/papyrus-headers/sse/source/TESV_Papyrus_Flags.flg").Path
 
+          # Caprica treats path separators as Papyrus namespaces. Skyrim scripts must be
+          # compiled from the source directory using bare filenames.
           $scripts = @(
-            "papyrus/Source/Scripts/SpellwrightNative.psc",
-            "papyrus/Source/Scripts/SpellwrightMCM.psc",
-            "papyrus/Source/Scripts/SpellwrightAltarScript.psc",
-            "papyrus/Source/Scripts/SpellwrightQuickTestBook.psc"
+            "SpellwrightNative.psc",
+            "SpellwrightMCM.psc",
+            "SpellwrightAltarScript.psc",
+            "SpellwrightQuickTestBook.psc"
           )
 
-          & $caprica.FullName --game skyrim --flags $flags --import $imports --output $outDir @scripts
-          if ($LASTEXITCODE -ne 0) { throw "Caprica compilation failed with exit code $LASTEXITCODE." }
+          Push-Location $scriptDir
+          try {
+            & $caprica.FullName --game skyrim --flags $flags --import $imports --output $outDir @scripts
+            if ($LASTEXITCODE -ne 0) { throw "Caprica compilation failed with exit code $LASTEXITCODE." }
+          } finally {
+            Pop-Location
+          }
 
           # Verify all 4 .pex files were produced
           foreach ($name in @("SpellwrightNative.pex", "SpellwrightMCM.pex", "SpellwrightAltarScript.pex", "SpellwrightQuickTestBook.pex")) {
