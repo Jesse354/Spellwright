@@ -1,4 +1,4 @@
-Scriptname SpellwrightNative Hidden
+Scriptname SpellwrightNative Hidden Native
 
 String Function PreviewTier(String delivery, String primaryId, Float primaryMag, Int primaryDur, String secondaryId, Float secondaryMag, Int secondaryDur) global native
 String Function PreviewCost(String delivery, String primaryId, Float primaryMag, Int primaryDur, String secondaryId, Float secondaryMag, Int secondaryDur) global native
