@@ -1,0 +1,101 @@
+name: Build Spellwright (Windows SE/AE + Papyrus)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Configure CMake (CommonLibSSE-NG + vcpkg)
+        shell: pwsh
+        run: |
+          $env:VCPKG_ROOT = $env:VCPKG_INSTALLATION_ROOT
+          cmake --preset windows-release
+
+      - name: Build Spellwright.dll
+        shell: pwsh
+        run: |
+          cmake --build --preset windows-release --config Release
+
+      - name: Download Caprica v0.3.0 & Papyrus Script Headers (Skyrim SE + SKSE64 + SkyUI)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "tools/caprica" | Out-Null
+          Invoke-WebRequest `
+            -Uri "https://github.com/Orvid/Caprica/releases/download/v0.3.0/Caprica.v0.3.0.7z" `
+            -OutFile "tools/caprica.7z"
+          7z x "tools/caprica.7z" -o"tools/caprica" -y | Out-Null
+
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/MrOctopus/nl_online.git "tools/papyrus-headers"
+          git -C "tools/papyrus-headers" sparse-checkout set sse/source skse64/source skyui/source
+
+      - name: Compile Papyrus Scripts (.psc -> .pex) with Caprica
+        shell: pwsh
+        run: |
+          $caprica = Get-ChildItem -Path "tools/caprica" -Filter "Caprica.exe" -Recurse | Select-Object -First 1
+          if (-not $caprica) { throw "Caprica.exe not found after extraction." }
+
+          $outDir = "build/papyrus"
+          New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+
+          $imports = @(
+            "papyrus/Source/Scripts",
+            "tools/papyrus-headers/skyui/source",
+            "tools/papyrus-headers/skse64/source",
+            "tools/papyrus-headers/sse/source"
+          ) -join ";"
+
+          $flags = "tools/papyrus-headers/sse/source/TESV_Papyrus_Flags.flg"
+
+          $scripts = @(
+            "papyrus/Source/Scripts/SpellwrightNative.psc",
+            "papyrus/Source/Scripts/SpellwrightMCM.psc",
+            "papyrus/Source/Scripts/SpellwrightAltarScript.psc",
+            "papyrus/Source/Scripts/SpellwrightQuickTestBook.psc"
+          )
+
+          & $caprica.FullName --game skyrim --flags $flags --import $imports --output $outDir @scripts
+          if ($LASTEXITCODE -ne 0) { throw "Caprica compilation failed with exit code $LASTEXITCODE." }
+
+          # Verify all 4 .pex files were produced
+          foreach ($name in @("SpellwrightNative.pex", "SpellwrightMCM.pex", "SpellwrightAltarScript.pex", "SpellwrightQuickTestBook.pex")) {
+            if (-not (Test-Path (Join-Path $outDir $name))) {
+              throw "Expected compiled Papyrus output missing: $name"
+            }
+          }
+
+      - name: Stage MO2/Vortex Mod Archive
+        shell: pwsh
+        run: |
+          $stage = "dist/Spellwright"
+          New-Item -ItemType Directory -Force -Path "$stage/SKSE/Plugins/Spellwright/specs" | Out-Null
+          New-Item -ItemType Directory -Force -Path "$stage/Scripts" | Out-Null
+          New-Item -ItemType Directory -Force -Path "$stage/Source/Scripts" | Out-Null
+
+          $dll = Get-ChildItem -Path "build" -Filter "Spellwright.dll" -Recurse | Select-Object -First 1
+          if (-not $dll) { throw "Spellwright.dll not found in build output." }
+
+          Copy-Item $dll.FullName "$stage/SKSE/Plugins/Spellwright.dll"
+          Copy-Item "specs/*.json" "$stage/SKSE/Plugins/Spellwright/specs/" -ErrorAction SilentlyContinue
+          Copy-Item "build/papyrus/*.pex" "$stage/Scripts/"
+          Copy-Item "papyrus/Source/Scripts/*.psc" "$stage/Source/Scripts/"
+
+          Compress-Archive -Path "$stage/*" -DestinationPath "dist/Spellwright-v0.1.0-Win64.zip" -Force
+
+      - name: Upload Spellwright v0.1.0 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Spellwright-v0.1.0-Win64
+          path: dist/Spellwright-v0.1.0-Win64.zip

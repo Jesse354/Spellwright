@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "0.1.0",
+  "menuName": "SpellwrightMenu",
+  "swfPath": "Interface/SpellwrightMenu.swf",
+  "targetResolution": { "width": 1280, "height": 720, "safeMarginPx": 48 },
+  "aesthetic": "SkyUI_Nordic_Dark",
+  "palette": {
+    "panelBg": "#0D1016E6",
+    "panelBorder": "#8C96A6",
+    "panelHighlight": "#D6DCE6",
+    "textPrimary": "#F0F2F5",
+    "textMuted": "#9AA4B2",
+    "goldAccent": "#D4AF5A",
+    "fireTint": "#E86A38",
+    "shockTint": "#64B8FF",
+    "frostTint": "#8CE6FF",
+    "restorationTint": "#E8D888",
+    "alterationTint": "#7EC89B",
+    "errorRed": "#D94E4E"
+  },
+  "panes": {
+    "left": {
+      "name": "ComponentPalette",
+      "widthPct": 30,
+      "tabs": ["All", "Destruction", "Restoration", "Alteration"],
+      "elements": ["FilterSearch", "ScrollableComponentList (icon + name + school + baseCost)"]
+    },
+    "center": {
+      "name": "SpellForge",
+      "widthPct": 42,
+      "elements": [
+        "SpellNameInput",
+        "DeliverySelector (Concentration | Aimed Projectile | Self)",
+        "PrimaryEffectCard (icon + magnitude/duration sliders)",
+        "SecondaryLayeredCard (icon + magnitude/duration sliders + Dual-VFX badge)",
+        "LayeredVisualPreviewBar"
+      ]
+    },
+    "right": {
+      "name": "ArcaneSummary",
+      "widthPct": 28,
+      "elements": [
+        "SchoolTierCrest",
+        "MagickaCostReadout",
+        "SkillRequirementMeter",
+        "AntiExploitStatus",
+        "CraftButton (E / Enter)",
+        "CancelButton (Tab / Esc)"
+      ]
+    }
+  },
+  "skseBridge": {
+    "cppToSwf": [
+      "SpellwrightMenu.setComponents(jsonArray)",
+      "SpellwrightMenu.updatePreview(cost, tier, skillOk, vfxSummary, warning)",
+      "SpellwrightMenu.onCraftResult(success, message)"
+    ],
+    "swfToCpp": [
+      "Spellwright_RequestPreview(draftJson)",
+      "Spellwright_CraftSpell(draftJson)",
+      "Spellwright_CloseMenu()"
+    ]
+  }
+}

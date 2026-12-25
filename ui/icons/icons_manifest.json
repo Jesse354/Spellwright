@@ -1,0 +1,16 @@
+{
+  "style": "SkyUI_Nordic_Monochrome_Elemental",
+  "size": 128,
+  "icons": {
+    "icon_fire": "ui/icons/icon_fire.png",
+    "icon_shock": "ui/icons/icon_shock.png",
+    "icon_frost": "ui/icons/icon_frost.png",
+    "icon_restoration": "ui/icons/icon_restoration.png",
+    "icon_alteration": "ui/icons/icon_alteration.png",
+    "icon_layered_combo": "ui/icons/icon_layered_combo.png",
+    "icon_delivery_concentration": "ui/icons/icon_delivery_concentration.png",
+    "icon_delivery_projectile": "ui/icons/icon_delivery_projectile.png",
+    "icon_delivery_self": "ui/icons/icon_delivery_self.png",
+    "icon_altar": "ui/icons/icon_altar.png"
+  }
+}
