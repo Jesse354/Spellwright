@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "0.1.0",
+  "modName": "Spellwright",
+  "scriptName": "SpellwrightMCM",
+  "extends": "SKI_ConfigBase",
+  "dependencies": ["SKSE", "AddressLibrary", "SkyUI"],
+  "pages": [
+    {
+      "id": "craft_spell",
+      "title": "Craft Spell",
+      "layout": "two_column",
+      "leftColumn": [
+        { "type": "header", "label": "Spell Blueprint" },
+        { "id": "spell_name", "type": "input", "label": "Spell Name", "default": "Arcane Flare", "help": "Custom display name shown in your Magic menu." },
+        { "id": "delivery_type", "type": "menu", "label": "Delivery Type", "options": ["Concentration", "Aimed Projectile", "Self"], "defaultIndex": 0, "help": "Determines cast animation, projectile behavior, and compatible effects." },
+        { "type": "header", "label": "Primary Effect (Slot 1)" },
+        { "id": "primary_effect", "type": "menu", "label": "Primary Component", "source": "specs/spell_effects.json:effects", "default": "flames", "help": "Base magical effect and primary hand VisualEffect." },
+        { "id": "primary_magnitude", "type": "slider", "label": "Primary Magnitude", "min": 5, "max": 100, "step": 1, "default": 12, "format": "{0}" },
+        { "id": "primary_duration", "type": "slider", "label": "Primary Duration", "min": 0, "max": 60, "step": 1, "default": 1, "format": "{0}s", "hideWhenDelivery": ["Concentration"] },
+        { "type": "header", "label": "Layered Secondary Effect (Slot 2)" },
+        { "id": "secondary_effect", "type": "menu", "label": "Secondary Component", "source": "specs/spell_effects.json:compatibleSecondary", "default": "sparks", "includeNone": true, "help": "Optional second effect layered simultaneously via native SKSE cast hooks (e.g., Flames + Sparks)." },
+        { "id": "secondary_magnitude", "type": "slider", "label": "Secondary Magnitude", "min": 5, "max": 100, "step": 1, "default": 10, "format": "{0}", "disableWhenSecondaryNone": true },
+        { "id": "secondary_duration", "type": "slider", "label": "Secondary Duration", "min": 0, "max": 60, "step": 1, "default": 1, "format": "{0}s", "hideWhenDelivery": ["Concentration"], "disableWhenSecondaryNone": true }
+      ],
+      "rightColumn": [
+        { "type": "header", "label": "Live Arcane Preview" },
+        { "id": "preview_school_tier", "type": "text", "label": "School / Tier", "readOnly": true, "dynamicSource": "SpellwrightNative.PreviewTier" },
+        { "id": "preview_cost", "type": "text", "label": "Magicka Cost", "readOnly": true, "dynamicSource": "SpellwrightNative.PreviewCost" },
+        { "id": "preview_req", "type": "text", "label": "Skill Requirement", "readOnly": true, "dynamicSource": "SpellwrightNative.PreviewSkillCheck" },
+        { "id": "preview_vfx", "type": "text", "label": "Layered Visuals", "readOnly": true, "dynamicSource": "SpellwrightNative.PreviewVfx", "example": "Flames Hand + Sparks Arc" },
+        { "id": "preview_warning", "type": "text", "label": "Balance Check", "readOnly": true, "dynamicSource": "SpellwrightNative.PreviewAntiExploit" },
+        { "type": "empty" },
+        { "type": "header", "label": "Forge Actions" },
+        { "id": "btn_craft", "type": "action", "label": "Craft & Learn Spell", "value": "[ FORGE ]", "calls": "SpellwrightNative.CraftSpell", "help": "Forges the spell at runtime via SKSE and adds it directly to your spellbook." },
+        { "id": "btn_craft_equip", "type": "action", "label": "Craft & Equip Right Hand", "value": "[ FORGE + EQUIP ]", "calls": "SpellwrightNative.CraftAndEquip" },
+        { "id": "btn_reset", "type": "action", "label": "Reset Blueprint", "value": "[ CLEAR ]", "calls": "ResetDraftState" }
+      ]
+    },
+    {
+      "id": "crafted_spells",
+      "title": "Grimoire (Crafted)",
+      "layout": "two_column",
+      "leftColumn": [
+        { "type": "header", "label": "Your Custom Spells" },
+        { "id": "spell_list", "type": "dynamic_list", "source": "SpellwrightNative.GetCraftedSpells", "itemAction": "SelectCraftedSpell" }
+      ],
+      "rightColumn": [
+        { "type": "header", "label": "Selected Spell" },
+        { "id": "sel_summary", "type": "text", "label": "Effects", "readOnly": true },
+        { "id": "sel_cost", "type": "text", "label": "Magicka Cost", "readOnly": true },
+        { "id": "btn_equip_r", "type": "action", "label": "Equip Right Hand", "value": "[ EQUIP R ]" },
+        { "id": "btn_equip_l", "type": "action", "label": "Equip Left Hand", "value": "[ EQUIP L ]" },
+        { "id": "btn_delete", "type": "action", "label": "Unlearn / Delete Spell", "value": "[ REMOVE ]", "confirmPrompt": "Permanently remove this custom spell from your spellbook?" }
+      ]
+    },
+    {
+      "id": "settings_test",
+      "title": "Settings & Testing",
+      "layout": "two_column",
+      "leftColumn": [
+        { "type": "header", "label": "Visual & Gameplay Options" },
+        { "id": "opt_dual_vfx", "type": "toggle", "label": "Enable Layered Dual-VFX", "default": true, "help": "Layers secondary VisualEffects on the casting hand and fires secondary aim-vector projectiles." },
+        { "id": "opt_require_altar", "type": "toggle", "label": "Require Spellwright Altar", "default": false, "help": "Off by default for v0.1 testing; turn on for lore-friendly College of Winterhold altar crafting." },
+        { "id": "opt_strict_balance", "type": "toggle", "label": "Anti-Exploit Cost Caps", "default": true, "help": "Enforces Michael's anti-exploit rules (1s Fortify guard, minimum cost floors)." }
+      ],
+      "rightColumn": [
+        { "type": "header", "label": "v0.1 Quick-Test Helpers" },
+        { "id": "btn_grant_starter", "type": "action", "label": "Unlock Starter Components", "value": "[ GRANT ]", "help": "Unlocks Flames, Sparks, Frostbite, Firebolt, Healing, and Oakflesh for immediate testing." },
+        { "id": "btn_preset_flame_spark", "type": "action", "label": "Load Preset: Flames + Sparks", "value": "[ LOAD ]", "help": "Pre-fills the Craft Spell page with a ready-to-forge Flames + Sparks dual-element concentration spell." }
+      ]
+    }
+  ]
+}

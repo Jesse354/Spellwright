@@ -1,0 +1,172 @@
+{
+  "version": "0.2.0",
+  "owner": "Michael",
+  "mod": "Spellwright",
+  "notes": "Updated to Jesse's exact Spellwright formula: baseMagickaCost = avg(aspectCosts) * 2^(N - 1), and per-aspect school skill tiers (0-19 / 20-39 / 40-59 / 60-79 / 80-100) where each aspect is capped by its own school's skill and the combined spell takes the highest cap among included aspects.",
+  "magickaCostFormula": {
+    "description": "Each aspect computes its individual base cost; the combined spell's base magicka cost is avg(aspectCosts) * 2^(N - 1), where N is the number of aspects.",
+    "perEffectExpression": "effectBaseCost * Math.pow(Math.max(magnitude, 1), magnitudeExponent) * Math.pow(Math.max(duration, 1), durationExponent) * areaMultiplier * deliveryMultiplier * castTypeMultiplier",
+    "exponents": {
+      "magnitudeExponent": 1.1,
+      "durationExponent": 0.85
+    },
+    "areaMultiplier": {
+      "expression": "1.0 + (areaFeet / 15.0) * 0.45",
+      "radiusDivisorFeet": 15.0,
+      "perStepBonus": 0.45
+    },
+    "deliveryMultipliers": {
+      "self": 0.85,
+      "touch": 0.95,
+      "aimed_projectile": 1.0,
+      "concentration": 1.0,
+      "target_location_aoe": 1.2
+    },
+    "castTypeMultipliers": {
+      "fire_and_forget": 1.0,
+      "concentration_per_sec": 1.0
+    },
+    "multiAspectCostFormula": {
+      "mode": "avg_times_pow2",
+      "expression": "(sum(aspectCosts) / N) * Math.pow(2, N - 1)",
+      "pow2Base": 2.0,
+      "multipliersOnAverage": {
+        "1": 1,
+        "2": 2,
+        "3": 4,
+        "4": 8
+      },
+      "notes": "1 aspect = avg * 1; 2 aspects = avg * 2 (= sum); 3 aspects = avg * 4 (= 1.333x sum); 4 aspects = avg * 8 (= 2x sum)."
+    },
+    "effectiveCost": {
+      "skillMultExpression": "Math.max(0.42, 1.0 - Math.pow(Math.min(schoolSkill, 100) / 100.0, 0.65) * 0.41)",
+      "tierPerkMult": 0.5,
+      "maxEnchantmentReduction": 0.80,
+      "minFireAndForgetCost": 5,
+      "minConcentrationCostPerSec": 3,
+      "dominantSchoolRule": "highestBaseCostEffect"
+    },
+    "workedExample": {
+      "name": "Flames + Sparks (2-Aspect Dual-Stream)",
+      "effects": [
+        { "id": "flames", "school": "Destruction", "baseCost": 1.75, "magnitude": 8, "duration": 1, "areaFeet": 0, "delivery": "concentration", "aspectCost": 17.24 },
+        { "id": "sparks", "school": "Destruction", "baseCost": 2.0, "magnitude": 8, "duration": 1, "areaFeet": 0, "delivery": "concentration", "aspectCost": 19.70 }
+      ],
+      "aspectCountN": 2,
+      "avgAspectCost": 18.47,
+      "pow2Factor": 2,
+      "baseMagickaCostPerSec": 37,
+      "effectiveCostAtDestruction25ApprenticePerk": 15
+    }
+  },
+  "tierCapRules": {
+    "perAspectSchoolSkillCap": true,
+    "combinedSpellCapRule": "highestAmongIncludedAspects",
+    "notes": "Each aspect's magnitude, duration, area, and CC limits are capped by that aspect's own school skill tier (0-19 / 20-39 / 40-59 / 60-79 / 80-100). The combined spell's overall tier/cap (maxEffects, maxBaseMagickaCost, display tier) uses the highest tier cap among the included aspects."
+  },
+  "schoolTiers": [
+    {
+      "tier": "novice",
+      "label": "Novice",
+      "minSkill": 0,
+      "maxSkill": 19,
+      "maxEffects": 2,
+      "maxMagnitudeMult": 1.25,
+      "maxDurationSec": 15,
+      "maxAreaFeet": 0,
+      "maxBaseMagickaCost": 80,
+      "maxCcDurationSec": 0,
+      "soulGemTier": "petty"
+    },
+    {
+      "tier": "apprentice",
+      "label": "Apprentice",
+      "minSkill": 20,
+      "maxSkill": 39,
+      "maxEffects": 2,
+      "maxMagnitudeMult": 1.75,
+      "maxDurationSec": 30,
+      "maxAreaFeet": 10,
+      "maxBaseMagickaCost": 160,
+      "maxCcDurationSec": 2,
+      "soulGemTier": "lesser"
+    },
+    {
+      "tier": "adept",
+      "label": "Adept",
+      "minSkill": 40,
+      "maxSkill": 59,
+      "maxEffects": 3,
+      "maxMagnitudeMult": 2.5,
+      "maxDurationSec": 60,
+      "maxAreaFeet": 20,
+      "maxBaseMagickaCost": 300,
+      "maxCcDurationSec": 4,
+      "soulGemTier": "common"
+    },
+    {
+      "tier": "expert",
+      "label": "Expert",
+      "minSkill": 60,
+      "maxSkill": 79,
+      "maxEffects": 3,
+      "maxMagnitudeMult": 3.5,
+      "maxDurationSec": 120,
+      "maxAreaFeet": 30,
+      "maxBaseMagickaCost": 520,
+      "maxCcDurationSec": 6,
+      "soulGemTier": "greater"
+    },
+    {
+      "tier": "master",
+      "label": "Master",
+      "minSkill": 80,
+      "maxSkill": 100,
+      "maxEffects": 4,
+      "maxMagnitudeMult": 5.0,
+      "maxDurationSec": 300,
+      "maxAreaFeet": 45,
+      "maxBaseMagickaCost": 900,
+      "maxCcDurationSec": 10,
+      "soulGemTier": "grand"
+    }
+  ],
+  "skillXpRules": {
+    "splitMultiSchoolXp": true,
+    "splitWeight": "proportionalToEffectBaseCost",
+    "xpPerBaseMagicka": 0.45,
+    "offensiveRequiresHostileHit": true,
+    "nonCombatUtilityCooldownSec": 3.0,
+    "notes": "Mirrors vanilla AdvanceSkill pacing; prevents out-of-combat macro spam while rewarding mixed-school custom spells fairly."
+  },
+  "antiExploitRules": {
+    "maxCopiesPerEffectArchetype": 1,
+    "enforceMinCostFloor": true,
+    "enchantmentCostReductionCap": 0.80,
+    "disallowCraftingLoopFortify": {
+      "blockedEffects": ["fortify_alchemy", "fortify_enchanting", "fortify_smithing", "fortify_speech"],
+      "fortifyAttributeMinDurationSec": 15,
+      "noSelfStacking": true
+    },
+    "crowdControlGuard": {
+      "ccEffectTags": ["paralysis", "stagger", "fear", "calm", "frenzy"],
+      "combinedWithDamageCostMult": 2.2,
+      "reapplyImmunityWindowSec": 4.0,
+      "useTierMaxCcDurationSec": true
+    },
+    "mixedCastTypeRule": {
+      "allowMixingConcentrationAndFireAndForget": false,
+      "reason": "Prevents concentration ticks from firing full fire-and-forget projectiles every frame; all effects in one custom spell share one cast type."
+    },
+    "craftingEconomy": {
+      "goldCostExpression": "Math.round(baseMagickaCost * 2.5)",
+      "requireSoulGem": false,
+      "requireSoulGemMcmOption": true
+    },
+    "saveSafety": {
+      "maxCustomSpells": 32,
+      "mcmQuickTestBypassDefault": false,
+      "notes": "32-spell cap prevents SKSE co-save bloat; MCM toggle lets Jesse unlock all tiers/free crafting for rapid playtesting."
+    }
+  }
+}
